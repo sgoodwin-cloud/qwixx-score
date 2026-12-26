@@ -1,6 +1,6 @@
 # Qwixx Score — design notes
 
-Last updated: 26 Dec 2026 (v11: offline copy fix, waiting for `main`)
+Last updated: 26 Dec 2026 (v11: offline copy fix, live)
 
 - Full design doc (Claude doc): https://claude.ai/artifact/YShyww3EHtMN2K7KNWo15Y
 - Design system: https://claude.ai/artifact/XMrnkNmjaX1AqYGjM2kxFz
