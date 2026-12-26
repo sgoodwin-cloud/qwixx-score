@@ -1,6 +1,6 @@
 # Qwixx Score — design notes
 
-Last updated: 27 Oct 2026 (v10, live)
+Last updated: 26 Dec 2026 (v11: offline copy fix, waiting for `main`)
 
 - Full design doc (Claude doc): https://claude.ai/artifact/YShyww3EHtMN2K7KNWo15Y
 - Design system: https://claude.ai/artifact/XMrnkNmjaX1AqYGjM2kxFz
@@ -78,6 +78,7 @@ Cross left to right; skipped cells grey out. The last cell needs 5 crosses in it
 
 | Date | Decision |
 | --- | --- |
+| 26 Dec 2026 | v11: An update deletes only this app's own old offline copies. All Stuart's apps share one web address and so one cache store, and the old code cleared the other apps' copies too |
 | 27 Oct 2026 | v1 released to `main` as the first release (Milestone 1) |
 | 27 Oct 2026 | v10: Settings puts New game and Change board as two large buttons; Rules & FAQ, Share and End game in a quieter row below (Stuart) |
 | 27 Oct 2026 | Milestone 2 (v7–v9) merged to `main` after Stuart checked the preview on his iPhone |

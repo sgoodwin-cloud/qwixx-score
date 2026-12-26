@@ -1,6 +1,6 @@
 // Bump VERSION whenever the app changes, together with APP_VERSION in index.html, to the same number:
 // the install checks they match.
-const VERSION = 'qwixx-score-v10';
+const VERSION = 'qwixx-score-v11';
 // Every file the app needs offline. Add any new file here.
 const CORE = [
   './', './index.html', './manifest.webmanifest',
@@ -39,9 +39,10 @@ self.addEventListener('install', e => {
   })());
 });
 
+// Delete only our own old copies: Stuart's other apps share this web address and its cache store.
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('qwixx-score-v') && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
