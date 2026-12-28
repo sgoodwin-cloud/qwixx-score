@@ -1,6 +1,6 @@
 # Qwixx Score — design notes
 
-Last updated: 26 Dec 2026 (v11: offline copy fix, live)
+Last updated: 28 Dec 2026 (v12, Colour Mix fix on the `colour-mix-fix` test branch)
 
 - Full design doc (Claude doc): https://claude.ai/artifact/YShyww3EHtMN2K7KNWo15Y
 - Design system: https://claude.ai/artifact/XMrnkNmjaX1AqYGjM2kxFz
@@ -28,7 +28,7 @@ Last updated: 26 Dec 2026 (v11: offline copy fix, live)
 
 ## Code structure (`index.html`)
 
-- `BOARDS`: each board is a list of rows, each row a colour plus its numbers in order. Colour Mix rows are `mixed` and carry a `colors` list, one colour per box; the lock takes the last box's colour. Shuffle has no fixed rows: `shuffleBoard(code)` jumbles 2–12 per row with a PRNG seeded from the 4-character code, so the same code always gives the same sheet. `getBoard(game.board)` returns the board (cached). The rules only ever look at "the next cell to the right", so number order and colours don't matter to them.
+- `BOARDS`: each board is a list of rows, each row a colour plus its numbers in order. Colour Mix rows are `mixed` and carry a `colors` list, one colour per box; the lock takes the last box's colour. The layout must be balanced: across the four rows each colour has every number 2–12 exactly once, and the rows end in four different colours (the self-test checks both). Shuffle has no fixed rows: `shuffleBoard(code)` jumbles 2–12 per row with a PRNG seeded from the 4-character code, so the same code always gives the same sheet. `getBoard(game.board)` returns the board (cached). The rules only ever look at "the next cell to the right", so number order and colours don't matter to them.
 - Colour Mix and Number Mix are our own layouts that play like the official Qwixx Mixx pads, not copies of them.
 - Board picker (`boards()`, `pick()`): Settings → Board. Switching board starts a new game (asks first if the sheet has anything on it). New game keeps the current board and Shuffle code. Codes use `CODE_CHARS` (no O, I, 0, 1 and other look-alikes).
 - `game` (the save): `{ saveVersion, board: { id, code }, actions: [...] }`, stored in `localStorage` under `qwixx-score`.
@@ -78,6 +78,7 @@ Cross left to right; skipped cells grey out. The last cell needs 5 crosses in it
 
 | Date | Decision |
 | --- | --- |
+| 28 Dec 2026 | v12: Colour Mix rebalanced after a real game: the first layout gave red two 2s, 3s, 4s, 8s and 9s but no 5, 6, 10, 11 or 12 (likewise other colours), so many colour/number rolls couldn't be used. Now every colour has 2–12 once, with four different lock colours |
 | 26 Dec 2026 | v11: An update deletes only this app's own old offline copies. All Stuart's apps share one web address and so one cache store, and the old code cleared the other apps' copies too |
 | 27 Oct 2026 | v1 released to `main` as the first release (Milestone 1) |
 | 27 Oct 2026 | v10: Settings puts New game and Change board as two large buttons; Rules & FAQ, Share and End game in a quieter row below (Stuart) |

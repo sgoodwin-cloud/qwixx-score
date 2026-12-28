@@ -230,7 +230,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <script>
 (function () {
   'use strict';
-  const APP_VERSION = '11';
+  const APP_VERSION = '12';
   const SAVE_VERSION = 1;
   const KEY = 'qwixx-score';
   const SHARE_URL = 'https://sgoodwin-cloud.github.io/qwixx-score/';
@@ -261,12 +261,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
       ]
     },
     colourmix: {
-      id: 'colourmix', name: 'Colour Mix', blurb: 'Usual number order, but each row is split into coloured sections.',
+      id: 'colourmix', name: 'Colour Mix', blurb: 'Usual number order, but each row is split into coloured sections. Every colour still has each number once.',
+      // Balanced: across the four rows each colour has every number 2–12 exactly once (so every colour/number
+      // roll can be used), and the four rows end in four different colours. Checked by the self-test below.
       rows: [
-        { color: 'mixed', nums: ASC,  colors: seg(['red', 3], ['yellow', 3], ['green', 3], ['blue', 2]) },
-        { color: 'mixed', nums: ASC,  colors: seg(['yellow', 2], ['blue', 3], ['red', 3], ['green', 3]) },
-        { color: 'mixed', nums: DESC, colors: seg(['green', 3], ['red', 2], ['blue', 3], ['yellow', 3]) },
-        { color: 'mixed', nums: DESC, colors: seg(['blue', 3], ['green', 3], ['yellow', 2], ['red', 3]) }
+        { color: 'mixed', nums: ASC,  colors: seg(['green', 2], ['red', 4], ['yellow', 3], ['blue', 2]) },
+        { color: 'mixed', nums: ASC,  colors: seg(['blue', 3], ['yellow', 3], ['red', 2], ['green', 3]) },
+        { color: 'mixed', nums: DESC, colors: seg(['yellow', 2], ['blue', 3], ['green', 4], ['red', 2]) },
+        { color: 'mixed', nums: DESC, colors: seg(['red', 3], ['green', 2], ['blue', 3], ['yellow', 3]) }
       ]
     },
     numbermix: {
@@ -613,7 +615,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     <p>Pick a board in Settings. The rules above apply to all of them; everyone at the table should use the same one.</p>
     <ul>
       <li><b>Classic</b>: the standard sheet.</li>
-      <li><b>Colour Mix</b>: numbers run in the usual order, but each row is split into coloured sections. A coloured die can only cross a box of its own colour (the white total can still cross any box). Each row locks through its last box, and that box\u2019s colour decides which die leaves the game.</li>
+      <li><b>Colour Mix</b>: numbers run in the usual order, but each row is split into coloured sections. Across the four rows, every colour has each number from 2 to 12 exactly once, just as on the classic sheet. A coloured die can only cross a box of its own colour (the white total can still cross any box). Each row locks through its last box, and that box\u2019s colour decides which die leaves the game.</li>
       <li><b>Number Mix</b>: each row is one colour, but its numbers are jumbled. You still cross left to right, and the row locks on whatever number comes last.</li>
       <li><b>Shuffle</b>: like Number Mix, but with a fresh jumble every time. One player taps <b>New shuffle</b> and reads out the code; everyone else types it in and taps <b>Join</b> to get the same sheet.</li>
     </ul>
@@ -696,6 +698,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     console.assert(s.over && s.reason === 'pens' && s.total === -20, 'four penalties end the game at -20');
     s = derive(b, [{ type: 'closeRow', row: 1 }, { type: 'closeRow', row: 3 }]);
     console.assert(s.over && s.reason === 'rows' && s.total === 0, 'two closed rows end the game');
+    // Colour Mix must give every colour each number 2–12 exactly once across the four rows
+    const cm = BOARDS.colourmix.rows, seen = {};
+    cm.forEach(r => r.nums.forEach((n, i) => { const k = r.colors[i] + n; seen[k] = (seen[k] || 0) + 1; }));
+    console.assert(Object.keys(seen).length === 44 && Object.values(seen).every(v => v === 1), 'Colour Mix: each colour has 2–12 once');
+    console.assert(new Set(cm.map(r => r.colors[r.colors.length - 1])).size === 4, 'Colour Mix: four different lock colours');
     window.__qwixxTestsRan = true;
   })();
 })();
