@@ -1,6 +1,6 @@
 # Qwixx Score — design notes
 
-Last updated: 28 Dec 2026 (v12, Colour Mix fix on the `colour-mix-fix` test branch)
+Last updated: 28 Dec 2026 (v12, live)
 
 - Full design doc (Claude doc): https://claude.ai/artifact/YShyww3EHtMN2K7KNWo15Y
 - Design system: https://claude.ai/artifact/XMrnkNmjaX1AqYGjM2kxFz
@@ -78,6 +78,7 @@ Cross left to right; skipped cells grey out. The last cell needs 5 crosses in it
 
 | Date | Decision |
 | --- | --- |
+| 28 Dec 2026 | v12 merged to `main` after Stuart approved the preview |
 | 28 Dec 2026 | v12: Colour Mix rebalanced after a real game: the first layout gave red two 2s, 3s, 4s, 8s and 9s but no 5, 6, 10, 11 or 12 (likewise other colours), so many colour/number rolls couldn't be used. Now every colour has 2–12 once, with four different lock colours |
 | 26 Dec 2026 | v11: An update deletes only this app's own old offline copies. All Stuart's apps share one web address and so one cache store, and the old code cleared the other apps' copies too |
 | 27 Oct 2026 | v1 released to `main` as the first release (Milestone 1) |
