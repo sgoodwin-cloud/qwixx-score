@@ -122,7 +122,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   display:grid;place-items:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .chip.r{border-color:var(--red);color:var(--red)} .chip.y{border-color:var(--yellow);color:var(--yellow-num)}
 .chip.g{border-color:var(--green);color:var(--green)} .chip.b{border-color:var(--blue);color:var(--blue)}
-.chip.p,.chip.t,.chip.m{border-color:var(--ink);color:var(--ink)}
+.chip.p,.chip.t{border-color:var(--ink);color:var(--ink)}
+/* Colour Mix: a row's score covers all four colours, so its border is striped in the row's own sections, in order */
+.chip.m{border:4px solid transparent;color:var(--ink);background:linear-gradient(var(--sheet),var(--sheet)) padding-box,var(--stripes) border-box}
 .chip.t{min-width:72px;height:44px;font-size:30px;font-weight:800}
 .pens{display:flex;align-items:center;gap:6px}
 .pen{width:46px;height:44px;border-radius:8px;border:2px dashed var(--muted);background:transparent;display:grid;place-items:center;
@@ -230,7 +232,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <script>
 (function () {
   'use strict';
-  const APP_VERSION = '12';
+  const APP_VERSION = '13';
   const SAVE_VERSION = 1;
   const KEY = 'qwixx-score';
   const SHARE_URL = 'https://sgoodwin-cloud.github.io/qwixx-score/';
@@ -440,7 +442,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   // Row scores as chips in each row's colour (ink for Colour Mix rows), then penalties and total
   function scoreLine(st, b) {
     const CH = { red: 'r', yellow: 'y', green: 'g', blue: 'b', mixed: 'm' };
-    return st.scores.map((v, i) => `<span class="chip ${CH[b.rows[i].color]}">${v}</span>`).join('<span class="op">+</span>') + '<span class="op">\u2212</span>' +
+    // hard-edged gradient with one band per box, so the stripes match the row's sections
+    const stripes = row => `linear-gradient(90deg,${row.colors.map((c, i, a) => `var(--${c}) ${(i / a.length * 100).toFixed(1)}% ${((i + 1) / a.length * 100).toFixed(1)}%`).join(',')})`;
+    return st.scores.map((v, i) => `<span class="chip ${CH[b.rows[i].color]}"${b.rows[i].colors ? ` style="--stripes:${stripes(b.rows[i])}"` : ''}>${v}</span>`).join('<span class="op">+</span>') + '<span class="op">\u2212</span>' +
       `<span class="chip p">${st.pens * 5}</span><span class="op">=</span><span class="chip t">${st.total}</span>`;
   }
 
